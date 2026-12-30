@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<title>김택건 영상·디자인 포트폴리오</title>
+<meta name="claude:search" content="영상 편집자이자 비주얼 디자이너 김택건(Kim Taekgeon)의 이직용 포트폴리오. 코인·주식 유튜브 채널 100곳 이상의 채널아트·썸네일·인트로 영상을 만든 작업을 다크 시네마틱 톤으로 보여준다. 디자인 갤러리(클릭 확대), 영상 쇼릴, 역량(영상편집·브랜딩·AI 워크플로우 자동화), 소개, 경력·수상·자격증, 연락처로 구성된 이력서 동반용 포트폴리오." />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="영상 편집자 · 비주얼 디자이너 김택건 포트폴리오 — 유튜브 채널 브랜딩 · 썸네일 · 영상 편집 · AI 자동화" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css" />
+<style>
+/* PALETTE — "teal & orange" cinema grade · LAYOUT single column max 1200 · single dark theme */
+:root{
+  color-scheme: dark;
+  --bg:#0a0e11; --bg-2:#0d1317; --surface:#121a20; --surface-2:#172229;
+  --ink:#f1f5f4; --muted:#8597a0; --faint:#55666e;
+  --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.16);
+  --accent:#ff7a3d; --accent-soft:#ffb07a; --teal:#49c5bd;
+  --radius:16px; --maxw:1200px;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --sans:"Pretendard","Pretendard Variable",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;line-height:1.6;position:relative}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+::selection{background:var(--accent);color:#1a0d05}
+
+.fx{position:fixed;inset:0;pointer-events:none;z-index:100}
+.fx::before{content:"";position:absolute;inset:0;background:radial-gradient(130% 100% at 50% 40%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.fx::after{content:"";position:absolute;inset:-50%;opacity:.05;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  animation:grain 1.2s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-2%)}75%{transform:translate(-2%,-3%)}100%{transform:translate(2%,3%)}}
+@media (prefers-reduced-motion:reduce){.fx::after{animation:none}}
+
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(20px,5vw,56px)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);display:inline-block}
+section{position:relative;padding-block:clamp(72px,11vw,130px)}
+.section-head{display:flex;flex-direction:column;gap:16px;max-width:760px;margin-bottom:clamp(40px,6vw,60px)}
+.section-head h2{font-size:clamp(28px,4.4vw,52px);font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.section-head p{color:var(--muted);font-size:clamp(15px,1.4vw,17px);max-width:60ch}
+.section-head h2,.section-head p,.hero-sub,.about-copy p,.ai p,.ai-list li,.contact p,.reel-note{word-break:keep-all;overflow-wrap:break-word}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:90;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(10,14,17,.72);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.01em;font-size:16px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+.brand small{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{font-size:14px;color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{font-family:var(--mono);font-size:12px;letter-spacing:.1em;padding:10px 18px;border:1px solid var(--line-strong);border-radius:999px;color:var(--ink)!important;transition:border-color .25s,background .25s}
+.nav-cta:hover{border-color:var(--accent);background:rgba(255,122,61,.08)}
+.nav-toggle{display:none;background:none;border:0;color:var(--ink);font-family:var(--mono);font-size:13px;cursor:pointer}
+
+/* HERO */
+.hero{min-height:92vh;display:flex;align-items:center;padding-top:72px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
+.hero-bg .b1{width:520px;height:520px;background:radial-gradient(circle,#ff7a3d,transparent 70%);top:-120px;right:-80px}
+.hero-bg .b2{width:460px;height:460px;background:radial-gradient(circle,#1f6f74,transparent 70%);bottom:-140px;left:-100px}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,64px);align-items:center}
+.hero-copy .eyebrow{margin-bottom:26px}
+.hero h1{font-size:clamp(25px,4.2vw,45px);line-height:1.22;font-weight:800;letter-spacing:-.022em}
+.hero h1 .hl{display:block;white-space:nowrap}
+.hero h1 .thin{font-weight:300;color:var(--muted)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-sub{margin-top:28px;font-size:clamp(16px,1.5vw,18px);color:var(--muted);max-width:52ch}
+.hero-profile{margin-bottom:26px;display:flex;flex-direction:column;gap:12px}
+.hp-line{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;font-family:var(--mono);font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+.hp-line b{color:var(--ink);font-weight:700;font-size:15px;letter-spacing:0}
+.hp-line span{position:relative;padding-left:11px}
+.hp-line span::before{content:"·";position:absolute;left:0;color:var(--faint)}
+.hp-wish{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--surface);max-width:fit-content}
+.hp-label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+.hp-item{font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
+.hp-item em{font-style:normal;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--teal);border:1px solid var(--line-strong);border-radius:6px;padding:2px 7px;letter-spacing:.03em;white-space:nowrap}
+.hero-sub b{color:var(--ink);font-weight:600}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:12px;font-size:15px;font-weight:600;padding:15px 26px;border-radius:999px;transition:transform .2s,box-shadow .25s,background .25s,border-color .25s;cursor:pointer;border:1px solid transparent;font-family:var(--sans)}
+.btn-primary{background:var(--accent);color:#180a03;box-shadow:0 10px 30px -10px rgba(255,122,61,.6)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px rgba(255,122,61,.75)}
+.btn-ghost{border-color:var(--line-strong);color:var(--ink);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+.btn svg{width:17px;height:17px}
+
+/* hero featured video frame */
+.feature{position:relative;display:block;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line-strong);box-shadow:0 40px 80px -30px rgba(0,0,0,.8);aspect-ratio:16/9;background:#0c1518}
+.feature video{width:100%;height:100%;object-fit:cover}
+.feature .scan{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 4px);mix-blend-mode:multiply;opacity:.5;pointer-events:none}
+.feature .f-ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:rgba(255,255,255,.9);pointer-events:none}
+.feature .f-top{display:flex;justify-content:space-between}
+.rec{display:inline-flex;align-items:center;gap:7px}
+.rec i{width:9px;height:9px;border-radius:50%;background:#ff3b30;display:inline-block;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.rec i{animation:none}}
+.feature .f-bot{display:flex;justify-content:space-between;align-items:flex-end}
+.feature .tag{background:rgba(0,0,0,.45);padding:4px 9px;border-radius:5px;backdrop-filter:blur(4px)}
+.feature.portrait{aspect-ratio:3/4;max-width:400px;margin-inline:auto;cursor:pointer}
+.feature img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .5s}
+.feature.portrait:hover img{transform:scale(1.04)}
+.feature .p-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,8,10,.9),transparent 50%);pointer-events:none}
+.feature .p-ui{position:absolute;left:0;right:0;bottom:0;padding:20px 22px;display:flex;flex-direction:column;gap:5px;pointer-events:none;text-align:left}
+.feature .p-name{font-size:19px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.feature .p-name b{font-family:var(--mono);font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.08em;margin-left:8px}
+.feature .p-role{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+
+/* ticker */
+.ticker{border-block:1px solid var(--line);background:var(--bg-2);overflow:hidden}
+.ticker-track{display:flex;gap:56px;padding-block:18px;white-space:nowrap;width:max-content;animation:scroll 34s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.ticker-track span{font-family:var(--mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);display:inline-flex;align-items:center;gap:56px}
+.ticker-track span::after{content:"◦";color:var(--accent)}
+
+/* WORK — categorized gallery */
+.cat{margin-top:clamp(52px,7vw,84px)}
+.cat:first-of-type{margin-top:0}
+.cat-h{display:flex;align-items:center;gap:13px;margin-bottom:clamp(22px,3vw,30px)}
+.cat-h .k{font-family:var(--mono);font-size:12px;color:var(--accent);border:1px solid var(--line-strong);border-radius:7px;padding:4px 9px;letter-spacing:.06em}
+.cat-h h3{font-size:clamp(19px,2.2vw,24px);font-weight:700;letter-spacing:-.015em}
+.cat-h .t{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.14em;text-transform:uppercase;margin-left:auto}
+/* channel branding cards (banner + avatar) */
+.ch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2vw,24px)}
+.ch-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface);transition:transform .35s,border-color .35s}
+.ch-card:hover{transform:translateY(-5px);border-color:var(--line-strong)}
+.ch-banner{display:block;width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;cursor:pointer;border:0;padding:0;background:#0c1518}
+.ch-banner img{width:100%;height:100%;object-fit:cover;transition:transform .55s}
+.ch-card:hover .ch-banner img{transform:scale(1.05)}
+.ch-banner .view,.tile .view{position:absolute;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;opacity:0;transition:opacity .3s,transform .3s}
+.ch-banner .view{bottom:12px;right:12px;transform:translateY(8px)}
+.ch-card:hover .ch-banner .view,.tile:hover .view{opacity:1;transform:none}
+.ch-banner .view svg,.tile .view svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2}
+.ch-foot{display:flex;align-items:center;gap:14px;padding:15px 18px 17px}
+.ch-av{width:52px;height:52px;border-radius:50%;overflow:hidden;border:1px solid var(--line-strong);cursor:pointer;padding:0;flex:none;background:#0c1518;transition:border-color .25s}
+.ch-av:hover{border-color:var(--accent)}
+.ch-av img{width:100%;height:100%;object-fit:cover}
+.ch-name{font-size:16.5px;font-weight:700;letter-spacing:-.01em}
+.ch-role{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--faint);margin-top:3px}
+/* thumbnail / poster / art tiles */
+.tile-grid{display:grid;gap:clamp(14px,1.8vw,20px)}
+.tile-grid.c3{grid-template-columns:repeat(3,1fr)}
+.tile-grid.art{grid-template-columns:repeat(auto-fill,minmax(210px,280px));justify-content:start}
+.tile{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;padding:0;background:#0c1518;transition:transform .35s,border-color .35s}
+.tile:hover{transform:translateY(-5px);border-color:var(--line-strong)}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .55s}
+.tile:hover img{transform:scale(1.05)}
+.tile.wide{aspect-ratio:16/9}
+.tile.tall{aspect-ratio:3/4}
+.tile.tall img{object-position:top}
+.tile.tall.ctr img{object-position:center}
+.tile .view{top:11px;right:11px;transform:translateY(-6px)}
+.tile .lab{position:absolute;left:0;right:0;bottom:0;padding:18px 14px 11px;font-size:12.5px;font-weight:600;letter-spacing:-.005em;color:#fff;background:linear-gradient(to top,rgba(5,8,10,.85),transparent);pointer-events:none}
+.tile.tall .lab{display:none}
+.ai-badge{position:absolute;top:11px;left:11px;z-index:3;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.04em;color:#071a19;background:linear-gradient(90deg,var(--teal),var(--accent-soft));padding:4px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:200;background:rgba(5,8,10,.92);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:24px}
+.lb.open{display:flex}
+.lb img{max-width:min(1100px,92vw);max-height:86vh;border-radius:10px;border:1px solid var(--line-strong);box-shadow:0 30px 80px -20px #000}
+.lb.scroll{align-items:flex-start;overflow-y:auto;padding:28px 24px 76px}
+.lb.scroll img{max-width:min(860px,94vw);max-height:none;height:auto}
+.lb .cap{position:fixed;bottom:22px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--muted);pointer-events:none;text-shadow:0 2px 8px #000}
+.lb .x{position:fixed;top:18px;right:22px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(0,0,0,.55);color:var(--ink);font-size:22px;cursor:pointer;display:grid;place-items:center;z-index:3}
+.lb .x:hover{border-color:var(--accent)}
+
+/* SHOWREEL */
+.reel{background:var(--bg-2);border-block:1px solid var(--line)}
+.reel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,24px)}
+.vcard{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.vcard video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#07100f;display:block}
+.vcard .vb{padding:16px 18px 20px}
+.vcard .vb .meta{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.vcard .vb h3{font-size:16.5px;font-weight:700;letter-spacing:-.01em}
+.vcard .vb p{font-size:12.5px;color:var(--faint);margin-top:4px}
+.vcard.yt{cursor:pointer;display:block;text-decoration:none;color:inherit}
+.yt-thumb{position:relative;aspect-ratio:16/9;background:#07100f;overflow:hidden}
+.yt-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.yt-thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:45px;border-radius:12px;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s;pointer-events:none}
+.yt-thumb:hover .yt-btn{background:#ff0000;transform:translate(-50%,-50%) scale(1.06)}
+.yt-btn::after{content:"";border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff;margin-left:3px}
+.reel-note{font-family:var(--mono);font-size:12px;color:var(--faint);margin-top:28px;text-align:center;letter-spacing:.02em}
+
+/* SKILLS */
+.services{background:var(--bg);border-top:1px solid var(--line)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,24px)}
+.svc{padding:30px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);transition:border-color .3s,transform .3s}
+.svc:hover{border-color:var(--accent);transform:translateY(-4px)}
+.svc .num{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.1em}
+.svc h3{font-size:20px;font-weight:700;margin-top:16px;letter-spacing:-.01em}
+.svc p{color:var(--muted);font-size:14px;margin-top:12px}
+.svc ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.svc li{font-size:13px;color:var(--faint);padding-left:18px;position:relative}
+.svc li::before{content:"›";position:absolute;left:0;color:var(--teal)}
+
+/* AI feature highlight */
+.ai{margin-top:clamp(20px,2.4vw,28px);border:1px solid rgba(255,122,61,.35);border-radius:var(--radius);overflow:hidden;background:linear-gradient(135deg,rgba(255,122,61,.12),rgba(73,197,189,.08) 70%,transparent);position:relative}
+.ai-inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);padding:clamp(28px,4vw,48px)}
+.ai .badge{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:9px;margin-bottom:18px}
+.ai .badge i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.ai h3{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.ai p{color:var(--muted);font-size:14.5px;margin-top:14px;max-width:44ch}
+.pipe{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 20px}
+.pipe span{font-family:var(--mono);font-size:12px;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);padding:8px 12px;border-radius:8px;display:inline-flex;align-items:center;gap:8px}
+.pipe .arw{color:var(--accent);background:none;border:none;padding:0 2px}
+.ai-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+.ai-list li{font-size:14.5px;color:var(--muted);padding-left:22px;position:relative;line-height:1.5}
+.ai-list li::before{content:"▹";position:absolute;left:0;color:var(--accent);font-size:15px}
+.ai-list li b{color:var(--ink);font-weight:600}
+.ai-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.ai-tools span{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--teal);border:1px solid rgba(73,197,189,.3);padding:6px 11px;border-radius:999px}
+
+/* ABOUT */
+.about{border-top:1px solid var(--line);background:var(--bg-2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);align-items:center}
+.about-copy .quote{font-size:clamp(20px,2.4vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.3;margin-bottom:26px}
+.about-copy .quote em{font-style:normal;color:var(--accent)}
+.about-copy p{color:var(--muted);font-size:clamp(15px,1.4vw,16px);margin-bottom:16px}
+.about-copy p b{color:var(--ink);font-weight:600}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.stat{background:var(--surface);padding:28px 24px}
+.stat .n{font-size:clamp(32px,5vw,52px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1;background:linear-gradient(120deg,var(--ink),var(--accent-soft));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .l{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+.tools{margin-top:clamp(40px,6vw,60px)}
+.tools-head{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);margin-bottom:20px}
+.tool-row{display:flex;flex-wrap:wrap;gap:12px}
+.tool{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--muted);transition:border-color .25s,color .25s}
+.tool:hover{border-color:var(--teal);color:var(--ink)}
+.tool i{width:7px;height:7px;border-radius:2px;background:var(--teal);display:inline-block}
+
+/* EXPERIENCE */
+.exp{border-top:1px solid var(--line)}
+.exp-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(40px,6vw,72px)}
+.timeline{display:flex;flex-direction:column}
+.te{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.te:last-child{border-bottom:1px solid var(--line)}
+.te .yr{font-family:var(--mono);font-size:12.5px;color:var(--accent);letter-spacing:.04em;padding-top:3px}
+.te .co{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.te .ro{font-size:13.5px;color:var(--muted);margin-top:4px}
+.te.now .co::after{content:"NOW";font-family:var(--mono);font-size:9px;letter-spacing:.1em;background:var(--teal);color:#07201e;padding:3px 7px;border-radius:999px;margin-left:10px;vertical-align:middle}
+.aside{display:flex;flex-direction:column;gap:28px}
+.block h4{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:16px}
+.block ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.block li{font-size:14px;color:var(--muted);line-height:1.45;padding-left:16px;position:relative}
+.block li::before{content:"▹";position:absolute;left:0;color:var(--accent)}
+.block li b{color:var(--ink);font-weight:600;display:block;font-size:14.5px}
+
+/* CONTACT */
+.contact{text-align:center;overflow:hidden;position:relative;border-top:1px solid var(--line)}
+.contact .glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,61,.22),transparent 70%);top:-40%;left:50%;transform:translateX(-50%);filter:blur(40px);pointer-events:none}
+.contact .wrap{position:relative;z-index:2}
+.contact .eyebrow{justify-content:center}
+.contact h2{font-size:clamp(34px,6.5vw,82px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:24px 0 20px;text-wrap:balance}
+.contact h2 em{font-style:normal;color:var(--accent)}
+.contact p{color:var(--muted);max-width:50ch;margin:0 auto 38px;font-size:clamp(15px,1.4vw,17px)}
+.mail-btn{display:inline-flex;align-items:center;gap:14px;font-family:var(--mono);font-size:clamp(15px,2vw,22px);padding:18px 30px;border:1px solid var(--line-strong);border-radius:999px;transition:border-color .25s,background .25s;cursor:pointer;color:var(--ink)}
+.mail-btn:hover{border-color:var(--accent);background:rgba(255,122,61,.07)}
+.mail-btn .copied{color:var(--teal)}
+.contact-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+
+footer{border-top:1px solid var(--line);padding-block:34px;background:var(--bg-2)}
+.foot-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--faint)}
+.foot-inner .up{cursor:pointer;color:var(--muted);transition:color .2s}
+.foot-inner .up:hover{color:var(--accent)}
+
+.reveal{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+}
+
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .about-grid,.exp-grid,.ai-inner{grid-template-columns:1fr;gap:36px}
+  .svc-grid,.work-grid,.reel-grid,.tile-grid.c3{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .nav-links{display:none}
+  .nav-links.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:rgba(10,14,17,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:8px 0}
+  .nav-links.open a{padding:14px clamp(20px,5vw,56px);width:100%}
+  .nav-toggle{display:block}
+  .svc-grid,.work-grid,.reel-grid,.ch-grid,.tile-grid.c3{grid-template-columns:1fr}
+  .te{grid-template-columns:1fr;gap:6px}
+}
+</style>
+</head>
+<body>
+<div class="fx" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand"><span class="dot"></span>김택건 <small>· PORTFOLIO</small></a>
+    <div class="nav-links" id="navlinks">
+      <a href="#about">소개</a>
+      <a href="#experience">경력</a>
+      <a href="#services">역량</a>
+      <a href="#work">디자인</a>
+      <a href="#showreel">영상</a>
+      <a href="#contact" class="nav-cta">연락처</a>
+    </div>
+    <button class="nav-toggle" id="navtoggle" aria-label="메뉴">MENU</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="hero-profile">
+          <p class="hp-line"><b>김택건</b><span>1993.09.27 오후 4시</span><span>경기도 광명 출생</span><span>O형</span><span>INFP</span></p>
+          <div class="hp-wish">
+            <span class="hp-label">희망 분야</span>
+            <span class="hp-item"><em>1지망</em>예능 유튜브 · 연예 엔터테인먼트 영상</span>
+            <span class="hp-item"><em>2지망</em>경제방송 · 인터뷰 영상</span>
+          </div>
+        </div>
+        <span class="eyebrow">Video Editor &amp; Visual Designer</span>
+        <h1><span class="hl">주어진 일을 해내는 사람보다,</span><span class="hl"><em>더 나은 결과</em>를 만들어내는</span><span class="hl">사람이 되고 싶습니다.</span></h1>
+        <p class="hero-sub">영상 편집부터 채널 브랜딩, 썸네일, 그리고 <b>AI 자동화</b>까지. 코인·주식 유튜브 분야에서 <b>100개 이상의 채널</b>을 만들어온 영상 편집자·디자이너 김택건입니다.</p>
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+            작업물 보기
+          </a>
+          <a href="#contact" class="btn btn-ghost">연락하기</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <button class="feature portrait" data-img="img/profile.jpg" data-cap="김택건 · Video Editor &amp; Visual Designer" aria-label="프로필 사진 크게 보기">
+          <img src="img/profile.jpg" alt="김택건 프로필 사진" />
+          <div class="scan"></div>
+          <div class="p-grad"></div>
+          <div class="p-ui">
+            <span class="p-name">김택건 <b>KIM TAEKGEON</b></span>
+            <span class="p-role">Video Editor &amp; Visual Designer</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>채널 브랜딩</span><span>유튜브 썸네일</span><span>인트로 영상</span><span>영상 편집</span><span>모션그래픽</span><span>AI 자동화</span><span>채용공고 디자인</span>
+    <span>채널 브랜딩</span><span>유튜브 썸네일</span><span>인트로 영상</span><span>영상 편집</span><span>모션그래픽</span><span>AI 자동화</span><span>채용공고 디자인</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <span class="eyebrow" style="margin-bottom:22px">About Me</span>
+        <div class="quote">"의지만 있으면 <em>뭐든</em> 할 수 있다."</div>
+        <p>안녕하세요, 영상 편집자이자 비주얼 디자이너 <b>김택건</b>입니다. 멀티미디어 콘텐츠 교육을 마친 뒤 영상 편집으로 커리어를 시작해, 코인·주식 유튜브 분야에서 영상과 디자인을 함께 맡아 왔습니다.</p>
+        <p>수백 개 채널의 브랜딩을 작업하며 <b>"어떤 톤이 이 채널을 가장 잘 보이게 하는가"</b>를 빠르게 찾아내는 눈을 길렀고, 최근에는 AI를 활용해 제작 과정 자체를 자동화하는 데 집중하고 있습니다.</p>
+        <p>영상·디자인을 혼자 끝낼 수 있고, 새로운 도구를 빠르게 익혀 일을 효율화합니다. 지금은 함께 성장할 팀을 찾고 있습니다.</p>
+      </div>
+      <div class="about-visual reveal">
+        <div class="stats">
+          <div class="stat"><div class="n">5<span style="font-size:.5em">년+</span></div><div class="l">영상·디자인 경력</div></div>
+          <div class="stat"><div class="n">100<span style="font-size:.5em">+</span></div><div class="l">유튜브 채널 브랜딩</div></div>
+          <div class="stat"><div class="n">3<span style="font-size:.5em">회</span></div><div class="l">공모전 수상</div></div>
+          <div class="stat"><div class="n">4<span style="font-size:.5em">개</span></div><div class="l">전문 자격증</div></div>
+        </div>
+        <div class="tools">
+          <div class="tools-head">Tools</div>
+          <div class="tool-row">
+            <span class="tool"><i></i>Premiere Pro</span>
+            <span class="tool"><i></i>After Effects</span>
+            <span class="tool"><i></i>Photoshop</span>
+            <span class="tool"><i></i>Illustrator</span>
+            <span class="tool"><i></i>Character Animator</span>
+            <span class="tool"><i></i>Claude / GPT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp" id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Career</span>
+      <h2>경력 · 수상 · 자격</h2>
+    </div>
+    <div class="exp-grid">
+      <div class="timeline reveal">
+        <div class="te now"><div class="yr">2023.10 – 2026.12</div><div><div class="co">엘엔케이컴퍼니</div><div class="ro">영상 편집</div></div></div>
+        <div class="te"><div class="yr">2023.04 – 2023.10</div><div><div class="co">케이코퍼레이션</div><div class="ro">주식 유튜브 콘텐츠 제작</div></div></div>
+        <div class="te"><div class="yr">2021.10 – 2023.03</div><div><div class="co">팩트코퍼레이션</div><div class="ro">영상 편집</div></div></div>
+        <div class="te"><div class="yr">2021.08 – 2021.09</div><div><div class="co">웰피트 코리아</div><div class="ro">영상 편집</div></div></div>
+        <div class="te"><div class="yr">2021.02 – 2021.08</div><div><div class="co">경기인력개발원</div><div class="ro">멀티미디어 콘텐츠 학과 수료</div></div></div>
+      </div>
+      <div class="aside reveal">
+        <div class="block">
+          <h4>Awards</h4>
+          <ul>
+            <li><b>김포시 SNS 홍보 콘텐츠 공모전</b>영상부문 우수상 · 2021.08 (팀)</li>
+            <li><b>국제 안전 디자인 공모전</b>시각디자인(포스터) 입선 · 2021.07</li>
+            <li><b>장애인 &amp; 환경사랑 공모전</b>영상부문 특선 · 2021.06</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h4>License</h4>
+          <ul>
+            <li><b>컴퓨터그래픽스 운용기능사</b></li>
+            <li><b>GTQ 그래픽기술자격 1급</b></li>
+            <li><b>GTQi 일러스트 1급</b></li>
+            <li><b>ITQ 한글·엑셀 A등급</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Skills</span>
+      <h2>영상부터 디자인, AI까지 혼자서</h2>
+      <p>촬영본 편집은 물론 채널의 로고·썸네일·배너까지, 나아가 AI로 제작 과정 전체를 자동화하는 것까지. 한 사람이 끝까지 책임지는 것이 저의 강점입니다.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc reveal"><div class="num">01</div><h3>영상 편집</h3><p>증권사 인트로부터 유튜브 정규 콘텐츠까지, 흐름과 호흡을 설계해 끝까지 보게 만드는 편집.</p><ul><li>컷 편집 · 구성</li><li>인트로 / 아웃트로</li><li>자막 · 화면전환</li></ul></div>
+      <div class="svc reveal"><div class="num">02</div><h3>채널 브랜딩</h3><p>채널아트·프로필·배너를 하나의 아이덴티티로. 100개 이상 채널의 첫인상을 만들었습니다.</p><ul><li>채널아트 · 프로필</li><li>로고 · 배너</li><li>채널 톤 설계</li></ul></div>
+      <div class="svc reveal"><div class="num">03</div><h3>썸네일 디자인</h3><p>피드에서 멈추게 하는 썸네일. 클릭률을 염두에 둔 한 장을 만듭니다.</p><ul><li>카피 · 레이아웃</li><li>톤 · 대비 설계</li><li>시리즈 일관성</li></ul></div>
+      <div class="svc reveal"><div class="num">04</div><h3>모션그래픽</h3><p>로고 애니메이션, 인트로 모션, 캐릭터 모션까지. 정지된 화면에 리듬을 더합니다.</p><ul><li>로고 / 인트로 모션</li><li>캐릭터 애니메이션</li><li>타이포 모션</li></ul></div>
+      <div class="svc reveal"><div class="num">05</div><h3>그래픽 · 일러스트</h3><p>폴리곤 아트, 상세페이지, 채용공고, 포스터 등 포토샵·일러스트 기반 그래픽 작업.</p><ul><li>폴리곤 아트 · 상세페이지</li><li>채용공고 디자인</li><li>포스터 · 공모전</li></ul></div>
+      <div class="svc reveal"><div class="num">06</div><h3>촬영 · 기획</h3><p>4K 핸드폰·짐벌 촬영부터 콘텐츠 아이디어까지. 공모전 우수상으로 검증된 기획력.</p><ul><li>4K 촬영 (짐벌)</li><li>콘텐츠 기획</li><li>마스코트 · 아이디어</li></ul></div>
+    </div>
+
+    <!-- AI feature -->
+    <div class="ai reveal">
+      <div class="ai-inner">
+        <div>
+          <span class="badge"><i></i>Signature · AI Workflow</span>
+          <h3>AI로 콘텐츠 제작을<br>자동화합니다</h3>
+          <p>단순 편집을 넘어, 반복되는 제작 과정을 직접 코드와 API로 연결해 자동화합니다.</p>
+          <div class="pipe">
+            <span>대본</span><span class="arw">→</span><span>편집</span><span class="arw">→</span><span>썸네일</span><span class="arw">→</span><span>업로드</span>
+          </div>
+          <div class="ai-tools">
+            <span>Claude</span><span>ChatGPT</span><span>ElevenLabs</span><span>GitHub</span><span>API 연동</span>
+          </div>
+        </div>
+        <div>
+          <ul class="ai-list">
+            <li><b>영상 편집·업로드 자동화</b> — 대본 작성부터 편집, 썸네일 생성, 업로드까지 전 과정을 파이프라인으로 연결.</li>
+            <li><b>AI 활용 사이트·링크 제작</b> — 필요한 페이지와 링크를 AI로 빠르게 제작·배포.</li>
+            <li><b>반복 디자인 자동화</b> — 채용공고 등 포맷이 정해진 디자인을 템플릿·자동화로 대량 생산.</li>
+            <li><b>도구 연결</b> — Claude·ChatGPT·일레븐랩스·GitHub와 각종 API를 직접 연결해 워크플로우 구축.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK (design gallery) -->
+<section id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Selected Works</span>
+      <h2>직접 만든 디자인</h2>
+      <p>유튜브 채널 브랜딩부터 썸네일, 채용공고, 폴리곤 아트, 상세페이지까지 — 직접 제작한 그래픽 작업입니다. 일부는 AI로 제작했으며 'AI 제작' 배지로 표시했습니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
+    </div>
+    <!-- 01 채널아트 + 프로필 -->
+    <div class="cat reveal">
+      <div class="cat-h"><span class="k">01</span><h3>채널아트 &amp; 프로필</h3><span class="t">YouTube Branding</span></div>
+      <div class="ch-grid">
+        <figure class="ch-card">
+          <button class="ch-banner" data-img="img/alt_art.jpg" data-cap="알트크립토 · 채널아트"><img src="img/alt_art.jpg" alt="알트크립토 채널아트" loading="lazy"/><span class="view"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+          <figcaption class="ch-foot"><button class="ch-av" data-img="img/alt_pf.jpg" data-cap="알트크립토 · 프로필" aria-label="알트크립토 프로필 크게 보기"><img src="img/alt_pf.jpg" alt="알트크립토 프로필" loading="lazy"/></button><div><div class="ch-name">알트크립토</div><div class="ch-role">채널아트 · 프로필</div></div></figcaption>
+        </figure>
+        <figure class="ch-card">
+          <button class="ch-banner" data-img="img/yozm_art.jpg" data-cap="요즘코인 · 채널아트"><img src="img/yozm_art.jpg" alt="요즘코인 채널아트" loading="lazy"/><span class="view"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+          <figcaption class="ch-foot"><button class="ch-av" data-img="img/yozm_pf.jpg" data-cap="요즘코인 · 프로필" aria-label="요즘코인 프로필 크게 보기"><img src="img/yozm_pf.jpg" alt="요즘코인 프로필" loading="lazy"/></button><div><div class="ch-name">요즘코인</div><div class="ch-role">채널아트 · 프로필</div></div></figcaption>
+        </figure>
+        <figure class="ch-card">
+          <button class="ch-banner" data-img="img/big_art.jpg" data-cap="코인빅리그 · 채널아트"><img src="img/big_art.jpg" alt="코인빅리그 채널아트" loading="lazy"/><span class="view"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+          <figcaption class="ch-foot"><button class="ch-av" data-img="img/big_pf.jpg" data-cap="코인빅리그 · 프로필" aria-label="코인빅리그 프로필 크게 보기"><img src="img/big_pf.jpg" alt="코인빅리그 프로필" loading="lazy"/></button><div><div class="ch-name">코인빅리그</div><div class="ch-role">채널아트 · 프로필</div></div></figcaption>
+        </figure>
+        <figure class="ch-card">
+          <button class="ch-banner" data-img="img/aca_art.jpg" data-cap="코인 아카데미 · 채널아트"><img src="img/aca_art.jpg" alt="코인 아카데미 채널아트" loading="lazy"/><span class="view"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+          <figcaption class="ch-foot"><button class="ch-av" data-img="img/aca_pf.jpg" data-cap="코인 아카데미 · 프로필" aria-label="코인 아카데미 프로필 크게 보기"><img src="img/aca_pf.jpg" alt="코인 아카데미 프로필" loading="lazy"/></button><div><div class="ch-name">코인 아카데미</div><div class="ch-role">채널아트 · 프로필</div></div></figcaption>
+        </figure>
+        <figure class="ch-card">
+          <button class="ch-banner" data-img="img/josa_art.jpg" data-cap="코인조사대 · 채널아트"><img src="img/josa_art.jpg" alt="코인조사대 채널아트" loading="lazy"/><span class="view"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+          <figcaption class="ch-foot"><button class="ch-av" data-img="img/josa_pf.jpg" data-cap="코인조사대 · 프로필" aria-label="코인조사대 프로필 크게 보기"><img src="img/josa_pf.jpg" alt="코인조사대 프로필" loading="lazy"/></button><div><div class="ch-name">코인조사대</div><div class="ch-role">채널아트 · 프로필</div></div></figcaption>
+        </figure>
+        <figure class="ch-card">
+          <button class="ch-banner" data-img="img/topia_art.jpg" data-cap="코인토피아 · 채널아트"><img src="img/topia_art.jpg" alt="코인토피아 채널아트" loading="lazy"/><span class="view"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+          <figcaption class="ch-foot"><button class="ch-av" data-img="img/topia_pf.jpg" data-cap="코인토피아 · 프로필" aria-label="코인토피아 프로필 크게 보기"><img src="img/topia_pf.jpg" alt="코인토피아 프로필" loading="lazy"/></button><div><div class="ch-name">코인토피아</div><div class="ch-role">채널아트 · 프로필</div></div></figcaption>
+        </figure>
+        <figure class="ch-card">
+          <button class="ch-banner" data-img="img/busom_art.webp" data-cap="코인 부검소 · 채널아트"><img src="img/busom_art.webp" alt="코인 부검소 채널아트" loading="lazy"/><span class="view"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+          <figcaption class="ch-foot"><button class="ch-av" data-img="img/busom_pf.jpg" data-cap="코인 부검소 · 프로필" aria-label="코인 부검소 프로필 크게 보기"><img src="img/busom_pf.jpg" alt="코인 부검소 프로필" loading="lazy"/></button><div><div class="ch-name">코인 부검소</div><div class="ch-role">채널아트 · 프로필</div></div></figcaption>
+        </figure>
+        <figure class="ch-card">
+          <button class="ch-banner" data-img="img/crypto_art.jpg" data-cap="크립토 일간지 · 채널아트"><img src="img/crypto_art.jpg" alt="크립토 일간지 채널아트" loading="lazy"/><span class="view"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+          <figcaption class="ch-foot"><button class="ch-av" data-img="img/crypto_pf.jpg" data-cap="크립토 일간지 · 프로필" aria-label="크립토 일간지 프로필 크게 보기"><img src="img/crypto_pf.jpg" alt="크립토 일간지 프로필" loading="lazy"/></button><div><div class="ch-name">크립토 일간지</div><div class="ch-role">채널아트 · 프로필</div></div></figcaption>
+        </figure>
+        <figure class="ch-card">
+          <button class="ch-banner" data-img="img/kospi_art.webp" data-cap="오늘의코스피 · 채널아트 (AI 제작)"><img src="img/kospi_art.webp" alt="오늘의코스피 채널아트" loading="lazy"/><span class="ai-badge">✦ AI 제작</span><span class="view"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+          <figcaption class="ch-foot"><button class="ch-av" data-img="img/kospi_pf.webp" data-cap="오늘의코스피 · 프로필 (AI 제작)" aria-label="오늘의코스피 프로필 크게 보기"><img src="img/kospi_pf.webp" alt="오늘의코스피 프로필" loading="lazy"/></button><div><div class="ch-name">오늘의코스피</div><div class="ch-role">채널아트 · 프로필 · AI 제작</div></div></figcaption>
+        </figure>
+        <figure class="ch-card">
+          <button class="ch-banner" data-img="img/freedom_art.webp" data-cap="주식프리덤 · 채널아트 (AI 제작)"><img src="img/freedom_art.webp" alt="주식프리덤 채널아트" loading="lazy"/><span class="ai-badge">✦ AI 제작</span><span class="view"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+          <figcaption class="ch-foot"><button class="ch-av" data-img="img/freedom_pf.webp" data-cap="주식프리덤 · 프로필 (AI 제작)" aria-label="주식프리덤 프로필 크게 보기"><img src="img/freedom_pf.webp" alt="주식프리덤 프로필" loading="lazy"/></button><div><div class="ch-name">주식프리덤</div><div class="ch-role">채널아트 · 프로필 · AI 제작</div></div></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- 02 썸네일 -->
+    <div class="cat reveal">
+      <div class="cat-h"><span class="k">02</span><h3>유튜브 썸네일</h3><span class="t">Thumbnail</span></div>
+      <div class="tile-grid c3">
+        <button class="tile wide" data-img="img/th_posco.jpg" data-cap="포스코홀딩스·포스코DX 속보 · 유튜브 썸네일"><img src="img/th_posco.jpg" alt="포스코 속보 썸네일" loading="lazy"/><span class="view"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="lab">포스코홀딩스 · 포스코DX 속보</span></button>
+        <button class="tile wide" data-img="img/th_hyundai.jpg" data-cap="현대차·LG엔솔·에코프로 속보 · 유튜브 썸네일"><img src="img/th_hyundai.jpg" alt="현대차 LG엔솔 속보 썸네일" loading="lazy"/><span class="view"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="lab">현대차 &amp; LG엔솔 · 에코프로 속보</span></button>
+        <button class="tile wide" data-img="img/th_samsung.webp" data-cap="삼성전자 240조 메타투자 · 유튜브 썸네일"><img src="img/th_samsung.webp" alt="삼성전자 속보 썸네일" loading="lazy"/><span class="view"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="lab">삼성전자 · 240조 메타투자 속보</span></button>
+        <button class="tile wide" data-img="img/th_sam_jan.webp" data-cap="삼성전자 1월 중대발표 임박 · 유튜브 썸네일"><img src="img/th_sam_jan.webp" alt="삼성전자 1월 중대발표 썸네일" loading="lazy"/><span class="view"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="lab">삼성전자 · 1월 중대발표 임박</span></button>
+        <button class="tile wide" data-img="img/th_sam_div.webp" data-cap="삼성전자 외국인 11조 매도·배당락 · 유튜브 썸네일 (AI 제작)"><img src="img/th_sam_div.webp" alt="삼성전자 배당락 썸네일" loading="lazy"/><span class="ai-badge">✦ AI 제작</span><span class="view"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="lab">삼성전자 · 외국인 11조 매도 / 배당락</span></button>
+        <button class="tile wide" data-img="img/th_sam_jensen.webp" data-cap="삼성전자 젠슨황 청문회 D-2 · 유튜브 썸네일 (AI 제작)"><img src="img/th_sam_jensen.webp" alt="삼성전자 젠슨황 청문회 썸네일" loading="lazy"/><span class="ai-badge">✦ AI 제작</span><span class="view"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="lab">삼성전자 · 젠슨황 청문회 D-2</span></button>
+      </div>
+    </div>
+
+    <!-- 03 채용공고 -->
+    <div class="cat reveal">
+      <div class="cat-h"><span class="k">03</span><h3>채용공고 &amp; 상세페이지</h3><span class="t">Recruitment &amp; Detail</span></div>
+      <div class="tile-grid art">
+        <button class="tile tall" data-img="img/recruit_lawyer.png" data-cap="엘엔케이컴퍼니 사내변호사 채용공고"><img src="img/recruit_lawyer.png" alt="엘엔케이컴퍼니 사내변호사 채용공고" loading="lazy"/><span class="view"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="lab">사내변호사 채용공고</span></button>
+        <button class="tile tall" data-img="img/recruit_chongmu.png" data-cap="엘엔케이컴퍼니 총무 사무직 채용공고"><img src="img/recruit_chongmu.png" alt="엘엔케이컴퍼니 총무 사무직 채용공고" loading="lazy"/><span class="view"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="lab">총무 사무직 채용공고</span></button>
+        <button class="tile tall" data-img="img/detail_missha_hi.jpg" data-cap="미샤 루즈 파우더 벨벳 · 상세페이지"><img src="img/detail_missha_hi.jpg" alt="미샤 루즈 파우더 벨벳 상세페이지" loading="lazy"/><span class="view"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="lab">미샤 루즈 파우더 벨벳 · 상세페이지</span></button>
+      </div>
+    </div>
+
+    <!-- 04 폴리곤 아트 -->
+    <div class="cat reveal">
+      <div class="cat-h"><span class="k">04</span><h3>폴리곤 아트</h3><span class="t">Illustration</span></div>
+      <div class="tile-grid art">
+        <button class="tile tall ctr" data-img="img/art_jang.jpg" data-cap="폴리곤 아트 · 개그우먼 장도연"><img src="img/art_jang.jpg" alt="개그우먼 장도연 폴리곤 아트" loading="lazy"/><span class="view"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="lab">폴리곤 아트 · 개그우먼 장도연</span></button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SHOWREEL -->
+<section class="reel" id="showreel">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Showreel</span>
+      <h2>직접 편집한 영상</h2>
+      <p>증권사 외주 인트로와 코인·주식 유튜브 인트로입니다. 재생 버튼을 누르면 바로 볼 수 있습니다.</p>
+    </div>
+    <div class="cat reveal">
+      <div class="cat-h"><span class="k">01</span><h3>인트로</h3><span class="t">Intro Motion</span></div>
+      <div class="reel-grid">
+        <div class="vcard"><video src="vid/intro01.mp4" controls muted playsinline preload="none" poster="vid/intro01.jpg"></video><div class="vb"><div class="meta">Intro 01</div></div></div>
+        <div class="vcard"><video src="vid/intro02.mp4" controls muted playsinline preload="none" poster="vid/intro02.jpg"></video><div class="vb"><div class="meta">Intro 02</div></div></div>
+        <div class="vcard"><video src="vid/intro03.mp4" controls muted playsinline preload="none" poster="vid/intro03.jpg"></video><div class="vb"><div class="meta">Intro 03</div></div></div>
+        <div class="vcard"><video src="vid/intro04.mp4" controls muted playsinline preload="none" poster="vid/intro04.jpg"></video><div class="vb"><div class="meta">Intro 04</div></div></div>
+        <div class="vcard"><video src="vid/intro05.mp4" controls muted playsinline preload="none" poster="vid/intro05.jpg"></video><div class="vb"><div class="meta">Intro 05</div></div></div>
+        <div class="vcard"><video src="vid/intro06.mp4" controls muted playsinline preload="none" poster="vid/intro06.jpg"></video><div class="vb"><div class="meta">Intro 06</div></div></div>
+        <div class="vcard"><video src="vid/intro07.mp4" controls muted playsinline preload="none" poster="vid/intro07.jpg"></video><div class="vb"><div class="meta">Intro 07</div></div></div>
+        <div class="vcard"><video src="vid/intro08.mp4" controls muted playsinline preload="none" poster="vid/intro08.jpg"></video><div class="vb"><div class="meta">Intro 08</div></div></div>
+        <div class="vcard"><video src="vid/intro09.mp4" controls muted playsinline preload="none" poster="vid/intro09.jpg"></video><div class="vb"><div class="meta">Intro 09</div></div></div>
+        <div class="vcard"><video src="vid/intro10.mp4" controls muted playsinline preload="none" poster="vid/intro10.jpg"></video><div class="vb"><div class="meta">Intro 10</div></div></div>
+        <div class="vcard"><video src="vid/intro11.mp4" controls muted playsinline preload="none" poster="vid/intro11.jpg"></video><div class="vb"><div class="meta">Intro 11</div></div></div>
+        <div class="vcard"><video src="vid/intro12.mp4" controls muted playsinline preload="none" poster="vid/intro12.jpg"></video><div class="vb"><div class="meta">Intro 12</div></div></div>
+        <div class="vcard"><video src="vid/intro13.mp4" controls muted playsinline preload="none" poster="vid/intro13.jpg"></video><div class="vb"><div class="meta">Intro 13</div></div></div>
+      </div>
+    </div>
+    <div class="cat reveal">
+      <div class="cat-h"><span class="k">02</span><h3>영상</h3><span class="t">Edited Videos</span></div>
+      <div class="reel-grid">
+        <a class="vcard yt" href="https://youtu.be/dV_H17qX-U4" target="_blank" rel="noopener"><div class="yt-thumb"><img src="img/yt_dV_H17qX-U4.jpg" alt="주식 영상" loading="lazy"><span class="yt-btn"></span></div><div class="vb"><div class="meta">STOCK</div><h3>주식 영상</h3></div></a>
+        <a class="vcard yt" href="https://youtu.be/aGa-spal8hM" target="_blank" rel="noopener"><div class="yt-thumb"><img src="img/yt_aGa-spal8hM.jpg" alt="웰피트코리아 영상" loading="lazy"><span class="yt-btn"></span></div><div class="vb"><div class="meta">WELLFIT 01</div><h3>웰피트코리아 영상</h3></div></a>
+        <a class="vcard yt" href="https://youtu.be/pbop3rYoKG8" target="_blank" rel="noopener"><div class="yt-thumb"><img src="img/yt_pbop3rYoKG8.jpg" alt="웰피트코리아 영상" loading="lazy"><span class="yt-btn"></span></div><div class="vb"><div class="meta">WELLFIT 02</div><h3>웰피트코리아 영상</h3></div></a>
+        <a class="vcard yt" href="https://youtu.be/T5Cai2svNxY" target="_blank" rel="noopener"><div class="yt-thumb"><img src="img/yt_T5Cai2svNxY.jpg" alt="웰피트코리아 영상" loading="lazy"><span class="yt-btn"></span></div><div class="vb"><div class="meta">WELLFIT 03</div><h3>웰피트코리아 영상</h3></div></a>
+        <a class="vcard yt" href="https://youtu.be/I82sLxBnwqE" target="_blank" rel="noopener"><div class="yt-thumb"><img src="img/yt_I82sLxBnwqE.jpg" alt="웰피트코리아 영상" loading="lazy"><span class="yt-btn"></span></div><div class="vb"><div class="meta">WELLFIT 04</div><h3>웰피트코리아 영상</h3></div></a>
+        <a class="vcard yt" href="https://youtu.be/LizQQYELFjE" target="_blank" rel="noopener"><div class="yt-thumb"><img src="img/yt_LizQQYELFjE.jpg" alt="웰피트코리아 영상" loading="lazy"><span class="yt-btn"></span></div><div class="vb"><div class="meta">WELLFIT 05</div><h3>웰피트코리아 영상</h3></div></a>
+        <a class="vcard yt" href="https://youtu.be/dTPJqqWUjIs" target="_blank" rel="noopener"><div class="yt-thumb"><img src="img/yt_dTPJqqWUjIs.jpg" alt="김포시 SNS 홍보 공모전" loading="lazy"><span class="yt-btn"></span></div><div class="vb"><div class="meta">우수상 · 2021</div><h3>김포시 SNS 홍보 공모전</h3></div></a>
+        <a class="vcard yt" href="https://youtu.be/khWUqlAcAUg" target="_blank" rel="noopener"><div class="yt-thumb"><img src="img/yt_khWUqlAcAUg.jpg" alt="지인 결혼식 영상" loading="lazy"><span class="yt-btn"></span></div><div class="vb"><div class="meta">WEDDING</div><h3>지인 결혼식 영상</h3></div></a>
+        <a class="vcard yt" href="https://youtu.be/4sJiE5ZhPsw" target="_blank" rel="noopener"><div class="yt-thumb"><img src="img/yt_4sJiE5ZhPsw.jpg" alt="지인 결혼식 영상 · 음원 SUNO 제작" loading="lazy"><span class="yt-btn"></span></div><div class="vb"><div class="meta">WEDDING · 음원 SUNO</div><h3>지인 결혼식 영상</h3></div></a>
+        <a class="vcard yt" href="https://youtu.be/gEBiyM77TUw" target="_blank" rel="noopener"><div class="yt-thumb"><img src="img/yt_gEBiyM77TUw.jpg" alt="착각MV · 음원 SUNO 제작" loading="lazy"><span class="yt-btn"></span></div><div class="vb"><div class="meta">음원 SUNO</div><h3>착각MV</h3></div></a>
+      </div>
+    </div>
+    <div class="cat reveal">
+      <div class="cat-h"><span class="k">03</span><h3>AI 영상</h3><span class="t">AI-Generated</span></div>
+      <div class="reel-grid">
+        <a class="vcard yt" href="https://youtu.be/xHmZk4ljo88" target="_blank" rel="noopener"><div class="yt-thumb"><img src="img/yt_xHmZk4ljo88.jpg" alt="AI 주식 영상" loading="lazy"><span class="ai-badge">✦ AI 제작</span><span class="yt-btn"></span></div><div class="vb"><div class="meta">AI 01</div><h3>AI 주식 영상</h3></div></a>
+        <a class="vcard yt" href="https://youtu.be/zW8DH_hTZKg" target="_blank" rel="noopener"><div class="yt-thumb"><img src="img/yt_zW8DH_hTZKg.jpg" alt="AI 주식 영상" loading="lazy"><span class="ai-badge">✦ AI 제작</span><span class="yt-btn"></span></div><div class="vb"><div class="meta">AI 02</div><h3>AI 주식 영상</h3></div></a>
+        <a class="vcard yt" href="https://youtu.be/Qo7GtL6bkEE" target="_blank" rel="noopener"><div class="yt-thumb"><img src="img/yt_Qo7GtL6bkEE.jpg" alt="AI 주식 영상" loading="lazy"><span class="ai-badge">✦ AI 제작</span><span class="yt-btn"></span></div><div class="vb"><div class="meta">AI 03</div><h3>AI 주식 영상</h3></div></a>
+        <a class="vcard yt" href="https://youtu.be/V7XZBHoAfhs" target="_blank" rel="noopener"><div class="yt-thumb"><img src="img/yt_V7XZBHoAfhs.jpg" alt="AI 주식 영상" loading="lazy"><span class="ai-badge">✦ AI 제작</span><span class="yt-btn"></span></div><div class="vb"><div class="meta">AI 04</div><h3>AI 주식 영상</h3></div></a>
+        <a class="vcard yt" href="https://youtu.be/rmGEVggSILU" target="_blank" rel="noopener"><div class="yt-thumb"><img src="img/yt_rmGEVggSILU.jpg" alt="AI 주식 영상" loading="lazy"><span class="ai-badge">✦ AI 제작</span><span class="yt-btn"></span></div><div class="vb"><div class="meta">AI 05</div><h3>AI 주식 영상</h3></div></a>
+      </div>
+    </div>
+    <p class="reel-note">* 포트폴리오에는 대표 영상 일부만 담았습니다. 전체 편집본은 면접 시 더 보여드릴 수 있습니다.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow">Get in Touch</span>
+    <h2>함께 일하고<br><em>싶습니다</em></h2>
+    <p>제 작업과 이력서를 봐주셔서 감사합니다. 채용·면접 문의는 편하게 메일이나 전화로 연락 주세요. 버튼을 누르면 복사됩니다.</p>
+    <div class="contact-actions">
+      <button class="mail-btn" id="mailbtn" data-mail="best34816@naver.com">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <span id="mailtext">best34816@naver.com</span>
+      </button>
+      <button class="mail-btn" id="telbtn" data-tel="010-4776-5134">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span id="teltext">010-4776-5134</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© 2026 KIM TAEKGEON — VIDEO EDITOR &amp; DESIGNER</span>
+    <span class="up" id="toTop">↑ BACK TO TOP</span>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="작업물 크게 보기">
+  <button class="x" id="lbx" aria-label="닫기">×</button>
+  <img id="lbimg" src="" alt="" />
+  <div class="cap" id="lbcap"></div>
+</div>
+
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>24),{passive:true});
+
+const toggle=document.getElementById('navtoggle'),links=document.getElementById('navlinks');
+toggle.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1){const el=document.querySelector(id);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}}});
+});
+document.getElementById('toTop').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+
+// copy email
+const mb=document.getElementById('mailbtn'),mt=document.getElementById('mailtext');
+mb.addEventListener('click',async()=>{
+  const mail=mb.dataset.mail;
+  try{await navigator.clipboard.writeText(mail);mt.textContent='복사되었습니다 ✓';mt.classList.add('copied');
+    setTimeout(()=>{mt.textContent=mail;mt.classList.remove('copied');},1800);}
+  catch(e){mt.textContent=mail;}
+});
+const tb=document.getElementById('telbtn'),tt=document.getElementById('teltext');
+tb.addEventListener('click',async()=>{
+  const tel=tb.dataset.tel;
+  try{await navigator.clipboard.writeText(tel);tt.textContent='복사되었습니다 ✓';tt.classList.add('copied');
+    setTimeout(()=>{tt.textContent=tel;tt.classList.remove('copied');},1800);}
+  catch(e){tt.textContent=tel;}
+});
+
+// lightbox
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbcap=document.getElementById('lbcap');
+function openLb(src,cap){lb.classList.remove('scroll');lbimg.onload=function(){if(lbimg.naturalHeight>lbimg.naturalWidth*1.4){lb.classList.add('scroll');}lb.scrollTop=0;};lbimg.src=src;lbimg.alt=cap||'';lbcap.textContent=cap||'';lb.classList.add('open');document.body.style.overflow='hidden';}
+function closeLb(){lb.classList.remove('open');document.body.style.overflow='';setTimeout(()=>{lbimg.src='';},200);}
+document.querySelectorAll('[data-img]').forEach(el=>{el.addEventListener('click',()=>openLb(el.dataset.img,el.dataset.cap));});
+document.getElementById('lbx').addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))closeLb();});
+
+// reveal
+const io=new IntersectionObserver((entries)=>{entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
